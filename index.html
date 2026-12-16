@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruhin Zaidi: software, data, security and research</title>
+  <meta name="description" content="Ruhin Zaidi is a Computer Science undergraduate at CHRIST (Deemed to be University), Delhi NCR, with experience in software, data and cybersecurity and two IEEE papers on post-quantum cryptography.">
+  <meta name="author" content="Ruhin Zaidi">
+  <meta name="theme-color" content="#0b0912">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ruhin Zaidi">
+  <meta property="og:description" content="Software, data, cybersecurity and published post-quantum research.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0912'/%3E%3Cpath d='M8 8h16v4l-9 8h9v4H8v-4l9-8H8z' fill='%23dcd9ea'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+
+  <!-- The R and Z sculpture, drawn by signature.js -->
+  <canvas id="signature" aria-hidden="true"></canvas>
+  <canvas id="lattice" aria-hidden="true"></canvas>
+
+  <nav aria-label="Main">
+    <a class="home" href="#top">Ruhin Zaidi</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <div id="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- data-pose says where the sculpture should be when this element is on screen.
+         data-small is used on phones instead. See site.js. -->
+    <header id="top" class="hero" data-pose='{"x":0.26,"y":0,"size":0.66,"show":1}' data-small='{"x":0,"y":-0.21,"size":0.6,"show":1}'>
+      <h1><span>Ruhin</span> <span>Zaidi</span></h1>
+      <div class="front hero-copy">
+        <p>Computer Science undergraduate working across software, data and cybersecurity, with published research in post-quantum cryptography.</p>
+        <p class="actions"><a class="button" href="#projects">See my work</a> <a class="button plain" href="#research">Read my research</a> <button type="button" class="button plain" data-download-resume>Download résumé</button></p>
+      </div>
+      <p class="caption front">One piece of metal, two initials.<br>Click to turn it from R to Z.</p>
+    </header>
+
+    <section id="about" class="about">
+      <div class="about-text front" data-pose='{"x":0.3,"y":0,"size":0.76,"turn":0.5,"tilt":0.15}' data-small='{"x":0.1,"y":-1.2,"size":0.7,"turn":0.5}'>
+        <h2 class="statement">I build practical tools where technology meets
+          <span><button type="button" data-band="0">security</button>,</span>
+          <span><button type="button" data-band="1">data</button>,</span>
+          <button type="button" data-band="2">business</button> and
+          <button type="button" data-band="3">sustainability</button>.</h2>
+        <p>I am in the fourth year of a BCA (Honours) in Computer Science at CHRIST (Deemed to be University), Delhi NCR. I have done three internships, in software development, data management and cybersecurity, and co-authored two IEEE papers.</p>
+        <p>I like finding out how technical systems can solve real problems. I am especially interested in roles that bring together product development, technology strategy, cybersecurity and the responsible use of new technology.</p>
+      </div>
+      <figure class="portrait front"><img src="img/ruhin-zaidi.webp" width="853" height="1280" alt="Portrait of Ruhin Zaidi"></figure>
+    </section>
+
+    <section id="experience" class="experience" data-theme="violet">
+      <h2 class="title long" data-pose='{"x":0.3,"y":-0.26,"size":0.42,"turn":1}' data-small='{"x":0.1,"y":-0.14,"size":0.6,"turn":1}'>Experience</h2>
+
+      <article class="job main front" data-pose='{"x":0.3,"y":0,"size":0.66,"turn":0.75,"tilt":0.15}' data-small='{"x":0.1,"y":-1.2,"size":0.6}'>
+        <p class="dates">January to April 2026</p>
+        <h3>Data Management Intern</h3>
+        <p class="company">Paramantra, via Aldius Consulting</p>
+        <p>Developed Data Manager, a secure web platform that cleans Excel and CSV data before it goes into a company's CRM, analytics and marketing systems.</p>
+        <dl class="numbers">
+          <div><dd>20</dd><dt>API endpoints</dt></div>
+          <div><dd>10</dd><dt>database tables</dt></div>
+          <div><dd>4</dd><dt>access levels</dt></div>
+          <div><dd>1,100+</dd><dt>audit log entries</dt></div>
+        </dl>
+        <ul class="points">
+          <li>Designed role-based access for administrators, managers, team leads and users, with session management and audit logging</li>
+          <li>Built the REST API with bearer tokens, SHA-256 hashing, rate limiting and security headers</li>
+          <li>Made the platform recognise seven types of column, check each row against rules, and remove duplicates with a record of every change</li>
+          <li>Built a responsive interface across 13 Jinja2 templates</li>
+        </ul>
+        <p class="stack">Python 3.11, Flask 3.1.2, MySQL 8.0, pandas, bcrypt, Bootstrap, Jinja2</p>
+
+        <div class="cleaner" id="cleaner">
+          <div class="cleaner-top">
+            <p><strong>What data cleaning looks like</strong><br>A small demonstration with made-up data.</p>
+            <button type="button" class="button" id="clean" aria-pressed="false">Clean the data</button>
+          </div>
+          <div class="scroller" tabindex="0" role="region" aria-label="Sample data">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Result</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p id="cleaned" role="status">4 rows, not checked yet</p>
+        </div>
+      </article>
+
+      <article class="job front" data-pose='{"x":0.3,"y":0,"size":0.62,"turn":0.25,"tilt":0.15}' data-small='{"x":0.1,"y":-1.2,"size":0.6}'>
+        <p class="dates">June to August 2025</p>
+        <h3>Software Developer Intern</h3>
+        <p class="company">IMCS Group, India</p>
+        <ul class="points">
+          <li>Built and deployed full-stack web modules</li>
+          <li>Connected REST APIs and developed responsive interface components</li>
+          <li>Worked with a team on GitHub, including code reviews</li>
+        </ul>
+        <p class="stack">React, JavaScript, HTML, CSS, Python, Spring Boot</p>
+      </article>
+
+      <article class="job front" data-pose='{"x":0.3,"y":0,"size":0.62,"turn":0,"tilt":0.1}' data-small='{"x":0.1,"y":-1.2,"size":0.6}'>
+        <p class="dates">May to August 2024</p>
+        <h3>Cybersecurity and Data Security Intern</h3>
+        <p class="company">Aldius Consulting</p>
+        <ul class="points">
+          <li>Studied security fundamentals, including the CIA triad, the OSI model and network security, through hands-on TryHackMe training</li>
+          <li>Worked with Nmap, Wireshark and Burp Suite</li>
+          <li>Wrote an internal whitepaper that explains encryption in plain language for non-technical teams</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="projects" class="projects">
+      <h2 class="title" data-pose='{"x":0.3,"y":-0.04,"size":0.5,"turn":0.5,"tilt":0.2}' data-small='{"x":0.1,"y":-0.1,"size":0.6,"turn":0.5}'>Projects</h2>
+
+      <article class="project front" data-resume="Checks a laptop or phone against real repair, security and carbon data, then advises keep, repair, sell or recycle in a digitally signed passport. Compared four machine-learning models on 23,748 repair records from 8 organisations. Python, FastAPI, React, scikit-learn, Supabase. With help from Mihir Sharma." data-pose='{"x":-0.3,"y":-0.85,"size":0.45,"turn":0.3,"tilt":0.2}' data-small='{"x":0.2,"y":-1.2,"size":0.5}'>
+        <div class="shots">
+          <button type="button" class="shot" data-full="img/afterlife-home.webp"><img src="img/afterlife-home.webp" width="1440" height="900" alt="AfterLife home page asking: Should this device continue existing?"></button>
+          <button type="button" class="shot second" data-full="img/afterlife-result.webp"><img src="img/afterlife-result.webp" width="1140" height="975" alt="An AfterLife result: a device passport with a score and the years of safe use left"></button>
+        </div>
+        <div class="project-text">
+          <h3>AfterLife</h3>
+          <p class="lead">Should this device continue existing?</p>
+          <p>AfterLife checks a laptop or phone against real repair, security and carbon data, then tells the owner to keep, repair, sell or recycle it. The answer is sealed in a digitally signed passport that anyone can verify.</p>
+          <p class="actions"><a class="button" href="https://afterlife-ruhin.vercel.app" target="_blank" rel="noopener">Open the live site</a> <a class="button plain" href="https://github.com/RuhinzGH/AfterLife" target="_blank" rel="noopener">Code</a> <a class="button plain" href="https://afterlife-api-ruhin.onrender.com/docs" target="_blank" rel="noopener">API</a></p>
+        </div>
+        <dl class="details">
+          <div><dt>The data</dt><dd>23,748 IT repair records from 8 organisations, filtered from about 305,649 in the Open Repair Alliance dataset. Each is labelled fixed, repairable but unfinished, or end of life.</dd></div>
+          <div><dt>The models</dt><dd>Compared logistic regression, random forest, a multi-layer perceptron and XGBoost, using macro-F1 and the cost of each kind of mistake, with random and provider-grouped data splits.</dd></div>
+          <div><dt>The evidence</dt><dd>NVD, CISA KEV and EPSS for security, Boavizta and electricity-grid data for carbon, and EPREL for product information.</dd></div>
+          <div><dt>Built with</dt><dd>Python, FastAPI, scikit-learn, React, Supabase, Vercel and Render. With help from Mihir Sharma.</dd></div>
+        </dl>
+      </article>
+
+      <article class="project flip front" data-resume="Checks an AI-written answer claim by claim against its sources, using a fine-tuned DeBERTa-v3 model that says &quot;uncertain&quot; instead of guessing. Fine-tuning raised macro-F1 from 0.657 to 0.786 on the SciFact benchmark. Python, Streamlit." data-pose='{"x":0.3,"y":-0.85,"size":0.45,"turn":0.6,"tilt":0.2}' data-small='{"x":0.2,"y":-1.2,"size":0.5}'>
+        <div class="shots">
+          <button type="button" class="shot" data-full="img/verity.webp"><img src="img/verity.webp" width="1440" height="979" loading="lazy" alt="Verity checking an answer about Marie Curie: each sentence is marked supported, refuted or not settled by the sources"></button>
+        </div>
+        <div class="project-text">
+          <h3>Verity</h3>
+          <p class="lead">Can you trust what the AI just told you?</p>
+          <p>Verity breaks an AI-written answer into separate claims, finds evidence for each one, and shows whether the sources support it, refute it or don't settle it. When the evidence is not clear enough, it says "uncertain" instead of guessing.</p>
+          <p class="actions"><a class="button" href="https://verity-ruhinz.streamlit.app" target="_blank" rel="noopener">Open the live app</a> <a class="button plain" href="https://github.com/RuhinzGH/Verity" target="_blank" rel="noopener">Code</a></p>
+        </div>
+        <dl class="details">
+          <div><dt>The model</dt><dd>A DeBERTa-v3 verifier, fine-tuned on a laptop graphics card to judge whether evidence supports a claim.</dd></div>
+          <div><dt>The result</dt><dd>Fine-tuning raised macro-F1 from 0.657 to 0.786 on SciFact, when the verifier is given the right evidence.</dd></div>
+          <div><dt>The search</dt><dd>Combines keyword search with text embeddings to find the passages that matter.</dd></div>
+          <div><dt>Built with</dt><dd>Python, PyTorch, Streamlit and Hugging Face. 2026.</dd></div>
+        </dl>
+      </article>
+
+      <div class="more">
+        <article class="front" data-pose='{"x":-0.28,"y":0,"size":0.66,"turn":0.8,"tilt":0.15}' data-small='{"x":0.2,"y":-1.2,"size":0.5}' data-resume="Vulnerability scanner for cross-site scripting, SQL injection and SSL/TLS mistakes. Contributed to the AI explanations and the PDF reports. Python, FastAPI, React, MySQL, Groq. Team of three, 2025.">
+          <button type="button" class="shot" data-full="img/vulnsight.webp"><img src="img/vulnsight.webp" width="1472" height="712" loading="lazy" alt="VulnSight start screen: a skull made of green code and the words VulnSight Initializing"></button>
+          <h3>VulnSight</h3>
+          <p class="lead">A vulnerability scanner that explains what it finds.</p>
+          <p>Checks websites for cross-site scripting, SQL injection and SSL/TLS mistakes, adds URLScan intelligence, and gives a Quantum Readiness Score from 0 to 100. I contributed to the AI explanations, which put each finding into plain language, and to the downloadable PDF reports.</p>
+          <p class="stack">Python, FastAPI, React, MySQL, asyncio, Groq, jsPDF. Team of three, 2025</p>
+          <p class="actions"><a class="button plain" href="https://github.com/RuhinzGH/VulnSight" target="_blank" rel="noopener">Code</a></p>
+        </article>
+        <article class="front" data-pose='{"x":-0.28,"y":0,"size":0.66,"turn":0.5,"tilt":0.25}' data-small='{"x":0.2,"y":-1.2,"size":0.5}' data-resume="Reads documents, images and web pages, extracts text and key phrases, and judges the tone. FastAPI, Streamlit, Redis Cloud, OCR, Groq. Team of three, 2025.">
+          <button type="button" class="shot" data-full="img/content-intelligence.webp"><img src="img/content-intelligence.webp" width="1258" height="566" loading="lazy" alt="Content Intelligence Platform: upload panel on the left, with areas for sentiment, companies, people and locations"></button>
+          <h3>Content Intelligence Platform 2.0</h3>
+          <p class="lead">Understands documents, images and text.</p>
+          <p>A cloud platform that reads content in many formats, pulls text out of images, finds the key phrases and judges the tone, with several AI requests running at once.</p>
+          <p class="stack">FastAPI, Streamlit, Redis Cloud, OCR, Groq. Team of three, 2025</p>
+        </article>
+        <article class="front" data-pose='{"x":-0.28,"y":0,"size":0.66,"turn":0.2,"tilt":0.15}' data-small='{"x":0.2,"y":-1.2,"size":0.5}' data-resume="Hotel management system with a multithreaded backend for concurrent bookings and customer management. Java, JDBC, Servlets. Team of three, 2025.">
+          <div class="shots">
+            <button type="button" class="shot" data-full="img/serenity-cove-search.webp"><img src="img/serenity-cove-search.webp" width="574" height="296" loading="lazy" alt="The Serenity Cove hotel search, suggesting hotels as a name is typed"></button>
+            <button type="button" class="shot second" data-full="img/serenity-cove-hotel.webp"><img src="img/serenity-cove-hotel.webp" width="336" height="254" loading="lazy" alt="A hotel page in The Serenity Cove with its rating, location and photo"></button>
+          </div>
+          <h3>The Serenity Cove</h3>
+          <p class="lead">A hotel system that handles many bookings at once.</p>
+          <p>A multithreaded Java backend for room bookings and customer management, with the database kept in step in real time.</p>
+          <p class="stack">Java, JDBC, Servlets. Team of three, 2025</p>
+        </article>
+        <article class="front" data-pose='{"x":-0.28,"y":0,"size":0.66,"turn":1,"tilt":0.05}' data-small='{"x":0.2,"y":-1.2,"size":0.5}' data-resume="Rates and generates passwords, encrypts and decrypts text with AES, and runs basic port scans. Python, 2024.">
+          <h3>Password Strength and Encryption Toolkit</h3>
+          <p>A Python toolkit that rates passwords, generates new ones, encrypts and decrypts text with AES, and runs basic port scans.</p>
+          <p class="stack">Python, AES. 2024</p>
+          <div class="password">
+            <label for="try">Try the idea: type a made-up password</label>
+            <input id="try" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="silver-lattice-27">
+            <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+            <p id="strength" role="status"></p>
+            <p class="cipher"><span>Encrypted with AES-256</span><code id="cipher"></code></p>
+            <p class="small">A browser version made for this page, with a simple estimate. Nothing you type is sent or saved.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="research" class="research" data-theme="deep">
+      <div class="research-open">
+        <div class="pin" data-pose='{"x":0,"y":0.02,"size":0.8,"lattice":1,"turn":0.3,"tilt":0.3}' data-small='{"x":0,"y":-0.2,"size":0.72,"lattice":1,"turn":0.3,"tilt":0.3}'>
+          <h2 class="title">Research</h2>
+        </div>
+        <p class="front note">Inside the metal is a lattice, a regular grid of points. The security of Kyber and Dilithium, two methods designed to resist quantum computers, rests on hard problems about lattices.</p>
+      </div>
+
+      <div class="papers front">
+        <article class="paper" data-pose='{"x":0.31,"y":0,"size":0.66,"lattice":0.62,"turn":0.35,"tilt":0.22}' data-small='{"x":0.2,"y":-1.2,"size":0.6,"lattice":1}'>
+          <p class="position">First author</p>
+          <h3>Post-Quantum Vulnerability Assessment in Financial Systems Using a Hybrid Cryptography Framework</h3>
+          <p class="authors"><strong>Ruhin Zaidi</strong>, Mihir Sharma, Vandana Sharma</p>
+          <p class="venue">2026 International Conference on Connected Intelligence for Industrial Applications (CI2A), Punjab, India. IEEE, 2026, pages 1 to 6.<br>DOI: <a href="https://doi.org/10.1109/CI2A69097.2026.11576772" target="_blank" rel="noopener">10.1109/CI2A69097.2026.11576772</a></p>
+          <p>Quantum computers threaten the cryptography that protects financial systems. This paper looks at how post-quantum methods can be added to the systems already in use, focusing on Transport Layer Security (TLS): certificates, hybrid key exchange and the cost of larger messages, especially for mobile and micro-payments. It considers hybrid profiles such as ECDH with Kyber 768, and introduces a Quantum Readiness Score that shows how exposed an endpoint is and what it needs to migrate.</p>
+          <p class="actions"><a class="button" href="https://ieeexplore.ieee.org/document/11576772/" target="_blank" rel="noopener">Read on IEEE Xplore</a>
+            <button type="button" class="button plain" data-copy='R. Zaidi, M. Sharma and V. Sharma, "Post-Quantum Vulnerability Assessment in Financial Systems Using a Hybrid Cryptography Framework," 2026 International Conference on Connected Intelligence for Industrial Applications (CI2A), Punjab, India, 2026, pp. 1-6, doi: 10.1109/CI2A69097.2026.11576772.'>Copy citation</button></p>
+        </article>
+
+        <article class="paper" data-pose='{"x":0.31,"y":0,"size":0.66,"lattice":0.4,"turn":0.7,"tilt":0.22}' data-small='{"x":0.2,"y":-1.2,"size":0.6,"lattice":1}'>
+          <p class="position">Co-author</p>
+          <h3>A Practical Quantum-Resistant Security Evaluation Framework for Blockchain Infrastructure</h3>
+          <p class="authors">Mihir Sharma, <strong>Ruhin Zaidi</strong>, Vandana Sharma</p>
+          <p class="venue">2026 International Conference on Connected Intelligence for Industrial Applications (CI2A), Punjab, India. IEEE, 2026, pages 1 to 6.<br>DOI: <a href="https://doi.org/10.1109/CI2A69097.2026.11577073" target="_blank" rel="noopener">10.1109/CI2A69097.2026.11577073</a></p>
+          <p>This paper evaluates classical, post-quantum and hybrid cryptography for blockchain infrastructure, and what it takes in practice to move to quantum-resistant methods. The framework weighs cryptographic latency, verification cost, payload overhead and a Quantum Readiness Score.</p>
+          <p class="actions"><a class="button" href="https://ieeexplore.ieee.org/document/11577073/" target="_blank" rel="noopener">Read on IEEE Xplore</a>
+            <button type="button" class="button plain" data-copy='M. Sharma, R. Zaidi and V. Sharma, "A Practical Quantum-Resistant Security Evaluation Framework for Blockchain Infrastructure," 2026 International Conference on Connected Intelligence for Industrial Applications (CI2A), Punjab, India, 2026, pp. 1-6, doi: 10.1109/CI2A69097.2026.11577073.'>Copy citation</button></p>
+        </article>
+      </div>
+
+      <div class="cost front" data-pose='{"x":0.36,"y":-0.36,"size":0.34,"lattice":0.5,"turn":0.5,"tilt":0.2}' data-small='{"x":0.2,"y":-1.2,"size":0.6,"lattice":1}'>
+        <div>
+          <h3>Why size matters</h3>
+          <p>Quantum-resistant messages are much bigger than today's. Choose a method to see what a secure connection has to send. Each square is 32 bytes.</p>
+          <div class="modes" role="group" aria-label="Cryptography used">
+            <button type="button" data-mode="classical" aria-pressed="false">Classical</button>
+            <button type="button" data-mode="hybrid" aria-pressed="true">Hybrid</button>
+            <button type="button" data-mode="quantum" aria-pressed="false">Post-quantum</button>
+          </div>
+        </div>
+        <div>
+          <p class="total" aria-live="polite"><strong id="total"></strong> bytes</p>
+          <div id="blocks" class="blocks" aria-hidden="true"></div>
+          <ul id="parts" class="parts"></ul>
+        </div>
+        <p class="source">Counts one key exchange and one signature. Sizes come from the published standards (RFC 7748, RFC 8032, FIPS 203 and FIPS 204), not from results in the papers.</p>
+      </div>
+
+      <div class="interests front" data-pose='{"x":0.31,"y":0,"size":0.62,"lattice":0.15,"turn":0.4,"tilt":0.2}' data-small='{"x":0.2,"y":-1.2,"size":0.6,"lattice":0.6}'>
+        <h3>What I want to study next</h3>
+        <ul>
+          <li>Putting post-quantum cryptography into practice</li>
+          <li>Security of financial and blockchain systems</li>
+          <li>Cybersecurity risk and technology governance</li>
+          <li>Sustainable computing and the life cycle of technology</li>
+          <li>Machine learning that supports real decisions</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="education" class="education" data-theme="silver">
+      <h2 class="title long" data-pose='{"x":0.2,"y":-0.26,"size":0.4,"turn":0.5,"tilt":0.2}' data-small='{"x":0.1,"y":-0.12,"size":0.6,"turn":0.5}'>Education</h2>
+      <div class="record front" data-pose='{"x":-0.29,"y":0,"size":0.66,"turn":0.15,"tilt":0.12}' data-small='{"x":0.2,"y":-1.2,"size":0.5}'>
+        <h3>BCA (Honours), Computer Science</h3>
+        <p>CHRIST (Deemed to be University), Delhi NCR, 2023 to 2027</p>
+        <p class="cgpa"><strong>9.945</strong> CGPA out of 10</p>
+        <p>That is 3.98 out of 4.0, or 88.8%, with no arrears. Academic mentor: Dr. Vandana Sharma.</p>
+        <ol class="semesters" aria-label="GPA out of 4.0 for each semester">
+          <li>4.0</li><li>3.9</li><li>3.99</li><li>3.98</li><li>4.0</li><li>4.0</li>
+        </ol>
+        <p class="award"><strong>Excellence in Academics Award</strong><br>Highest scorer in BCA two years in a row, in the second and third years.</p>
+        <div class="schools">
+          <div><h4>Class XII, Science</h4><p>AMU Senior Secondary School (Girls), 2023</p><p class="score">94.4%</p><p>100% in Computer Science. In the CUET entrance test, 100% marks in Computer Science/IT and in English.</p></div>
+          <div><h4>Class X</h4><p>The Blossoms School, 2021</p><p class="score">92.1%</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="skills">
+      <h2 class="title" data-pose='{"x":0.26,"y":0,"size":0.6,"turn":0.5,"tilt":0.15}' data-small='{"x":0.1,"y":-0.1,"size":0.6,"turn":0.5}'>Skills</h2>
+      <div class="groups front" data-pose='{"x":0.3,"y":0,"size":0.68,"turn":0.5,"tilt":0.15}' data-small='{"x":0.2,"y":-1.2,"size":0.6}'>
+        <div class="group" tabindex="0" data-band="0"><h3>Languages and databases</h3><p>Python, Java, SQL, JavaScript, HTML, CSS, MySQL, Supabase</p></div>
+        <div class="group" tabindex="0" data-band="1"><h3>Frameworks and tools</h3><p>React, Flask, FastAPI, Spring Boot, Streamlit, JDBC, REST APIs, Git, GitHub, Linux</p></div>
+        <div class="group" tabindex="0" data-band="2"><h3>Cybersecurity</h3><p>Nmap, Wireshark, Burp Suite, vulnerability assessment, AES encryption, role-based access control, post-quantum cryptography</p></div>
+        <div class="group" tabindex="0" data-band="3"><h3>Data and AI</h3><p>pandas, spaCy, OCR, Plotly, scikit-learn, prompt engineering, working with LLMs (Groq)</p><p class="learning">Currently learning: Power BI and Tableau</p></div>
+      </div>
+      <div class="training front" data-pose='{"x":0.3,"y":0,"size":0.62,"turn":0.9,"tilt":0.1}' data-small='{"x":0.2,"y":-1.2,"size":0.6}'>
+        <h3>Certificates and training</h3>
+        <ul>
+          <li><strong>Speaking Effectively</strong> NPTEL, topper rank with 90%</li>
+          <li><strong>Prompt Engineering Applications</strong> Simplilearn, 2025</li>
+          <li><strong>Cybersecurity Fundamentals</strong> Cisco Networking Academy on Coursera, 2024</li>
+          <li><strong>Artificial Intelligence and Machine Learning</strong> Intel Unnati Lab, 2024</li>
+          <li><strong>SQL Injections</strong> PortSwigger, 2024</li>
+          <li><strong>Hands-on cybersecurity training</strong> TryHackMe, since 2024</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="leadership" class="leadership">
+      <div class="lead-text front" data-pose='{"x":-0.28,"y":0,"size":0.6,"turn":0.3,"tilt":0.2}' data-small='{"x":0.2,"y":-1.2,"size":0.5}'>
+        <h2>Leading for the environment</h2>
+        <p class="role">Co-Leader, Maithri</p>
+        <p>Maithri is the sustainability wing of the Centre for Social Action at CHRIST University. I led environmental awareness work, ran programmes that got students involved, and coordinated campaigns and events across teams.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" data-pose='{"x":0.31,"y":0,"size":0.6,"show":1}' data-small='{"x":0,"y":-0.17,"size":0.66,"show":1}'>
+      <h2 class="title">Say hello</h2>
+      <div class="front">
+        <p>I am happy to talk about projects, research and roles in software, data, security and product.</p>
+        <p class="email"><a href="mailto:ruhinz26@gmail.com">ruhinz26@gmail.com</a></p>
+        <p class="actions"><button type="button" class="button" data-copy="ruhinz26@gmail.com">Copy email</button>
+          <a class="button plain" href="https://github.com/RuhinzGH" target="_blank" rel="noopener">GitHub</a>
+          <button type="button" class="button plain" data-download-resume>Download résumé</button></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="viewer" aria-label="Larger picture"><form method="dialog"><button class="button">Close</button></form><img alt=""></dialog>
+  <p id="toast" role="status"></p>
+
+  <script src="lib/three.min.js"></script>
+  <script src="signature.js"></script>
+  <script src="site.js"></script>
+  <script src="resume.js"></script>
+</body>
+</html>
